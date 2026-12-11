@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=400">
+  <meta name="color-scheme" content="dark">
+  <title>StackDiff — Shopify Theme &amp; App Detector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app" id="app" data-view="loading">
+    <header class="hdr">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="wordmark">StackDiff</span>
+        <span class="tag">SHOPIFY &amp; DTC</span>
+      </div>
+      <div class="hdr-actions">
+        <button id="btn-watch" class="watch-btn" type="button" title="Save snapshot to local Watchlist for change alerts">Watch Store</button>
+        <button id="btn-rescan" class="icon-btn" type="button" title="Re-scan active tab" aria-label="Re-scan active tab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 12a8.5 8.5 0 1 1-2.49-6.01"/>
+            <path d="M20.5 3.5v5h-5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="strip" aria-label="Store summary">
+      <div class="store-meta">
+        <div id="store-host" class="host">Scanning storefront…</div>
+        <div class="sub-meta">
+          <span id="store-platform" class="badge" hidden>Shopify</span>
+          <span id="store-theme" class="theme-chip" hidden></span>
+        </div>
+      </div>
+      <div class="count-box" aria-label="Detected apps count">
+        <span id="app-count" class="count-num">–</span>
+        <span class="count-lbl">APPS</span>
+      </div>
+    </section>
+
+    <main class="scroll">
+      <div class="state-box" id="state-box">
+        <p id="state-title" class="state-title">Inspecting active tab…</p>
+        <p id="state-msg" class="state-msg">Open any Shopify or DTC storefront to detect theme name/ID, 65+ apps, and track stack changes locally.</p>
+      </div>
+
+      <div class="ready-only">
+        <div id="diff-banner" class="diff-banner" hidden>
+          <div class="diff-head">
+            <span id="diff-pill" class="diff-pill">STACK CHANGED</span>
+            <span id="diff-since" class="diff-since"></span>
+          </div>
+          <ul id="diff-items" class="diff-items"></ul>
+        </div>
+
+        <div class="seg-wrap">
+          <div class="seg" role="tablist" aria-label="StackDiff views">
+            <button id="tab-stack" class="seg-btn" type="button" role="tab" aria-selected="true" aria-controls="panel-stack">
+              <span>Tech Stack</span>
+              <span id="tab-stack-count" class="cnt">0</span>
+            </button>
+            <button id="tab-watch" class="seg-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-watch" tabindex="-1">
+              <span>Watchlist</span>
+              <span id="tab-watch-count" class="cnt">0</span>
+            </button>
+          </div>
+        </div>
+
+        <section id="panel-stack" class="panel" role="tabpanel" aria-labelledby="tab-stack">
+          <div id="theme-card" class="theme-card" hidden>
+            <div class="tc-row"><span class="tc-k">Theme</span><span id="tc-name" class="tc-v">—</span></div>
+            <div class="tc-row"><span class="tc-k">Theme ID</span><span id="tc-id" class="tc-v mono">—</span></div>
+            <div class="tc-row"><span class="tc-k">Shop / Currency</span><span id="tc-shop" class="tc-v mono">—</span></div>
+          </div>
+
+          <div id="categories" class="categories"></div>
+          <p id="empty-stack" class="empty-msg" hidden>No common Shopify or DTC marketing apps detected on this URL.</p>
+
+          <div id="next-tools" class="next-tools" hidden>
+            <p class="nt-title">Contextual Diagnostics</p>
+            <div class="nt-links">
+              <a id="link-profiletrim" class="nt-link" href="https://profiletrim.com/?utm_source=stackdiff_ext&utm_medium=extension&utm_campaign=sd_v1" target="_blank" rel="noopener" hidden>
+                <span>Klaviyo detected → Estimate 2026 tier cliff (ProfileTrim)</span><span aria-hidden="true">→</span>
+              </a>
+              <a id="link-capiguard" class="nt-link" href="https://capiguard.com/?utm_source=stackdiff_ext&utm_medium=extension&utm_campaign=sd_v1" target="_blank" rel="noopener" hidden>
+                <span>Ad pixels active → Audit CAPI &amp; Consent v2 (CapiGuard)</span><span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-watch" class="panel" role="tabpanel" aria-labelledby="tab-watch" hidden>
+          <div class="wl-bar">
+            <span class="wl-caption">Saved locally in your browser (zero cloud upload)</span>
+            <button id="btn-export-csv" class="mini-btn" type="button" hidden>Export CSV</button>
+          </div>
+          <ul id="watchlist" class="watchlist"></ul>
+          <p id="empty-watch" class="empty-msg">No watched stores yet. Click <strong>Watch Store</strong> on any storefront to track theme updates and added/removed apps across visits.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div class="actions">
+        <button id="btn-copy" class="btn btn-sec" type="button">Copy Agency Brief (.md)</button>
+        <button id="btn-update-snap" class="btn btn-pri" type="button">Pin Snapshot</button>
+      </div>
+      <p class="foot-note">100% local · Zero tracking · quicksilverlab.com</p>
+    </footer>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
