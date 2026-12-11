@@ -1,0 +1,18 @@
+{
+  "name": "@quicksilverlab/stackdiff",
+  "version": "1.0.0",
+  "description": "Local-first MV3 Chrome extension that detects Shopify theme metadata and 68 DTC apps in 1 click, watches stores locally, and highlights theme or app changes across visits.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://quicksilverlab.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/quicksilverlab/stackdiff.git"
+  },
+  "scripts": {
+    "test": "node --test test/stackdiff.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  }
+}
